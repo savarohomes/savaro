@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For elegant, smooth editorial page transitions and micro-interactions"
+  "zustand": "For lightweight, robust cart state management"
+  "clsx": "For conditional class merging"
+  "tailwind-merge": "For merging tailwind classes safely"
+
+images:
+  - path: "artifacts/ceramics-store/public/images/hero-home.png"
+    description: "Elegant minimalist living room with aesthetic ceramic vases on a wooden table, warm sunlight, soft shadows, neutral cream and terracotta tones, architectural digest style"
+    aspect_ratio: "16:9"
+  - path: "artifacts/ceramics-store/public/images/brand-story.png"
+    description: "Artisan hands shaping raw clay on a pottery wheel, warm moody lighting, cinematic, earthy tones, highly detailed"
+    aspect_ratio: "4:3"
+
+notes:
+  - Using static data for the product catalog as specified in the prompt.
+  - Zustand is used for client-side cart state since no backend is required.
+  - Custom elegant serif and sans-serif fonts will be loaded via Google Fonts in index.css.

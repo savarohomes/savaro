@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Cormorant Garamond', serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+:root {
+  /* Almond warm cream base */
+  --background: 36 55% 95%;      /* #F7EFE0 warm almond */
+  --foreground: 22 28% 18%;      /* #332520 dark espresso */
+  
+  /* Rustic burnt sienna / clay */
+  --primary: 16 58% 38%;         /* #983E28 deep rustic clay */
+  --primary-foreground: 36 55% 95%; 
+  
+  /* Warm almond secondary */
+  --secondary: 34 42% 86%;       /* #E8D5B7 almond beige */
+  --secondary-foreground: 22 28% 18%;
+  
+  /* Soft warm sand muted */
+  --muted: 35 38% 91%;           /* #EFE2CC light almond sand */
+  --muted-foreground: 24 15% 42%;
+  
+  /* Warm amber accent */
+  --accent: 28 50% 80%;
+  --accent-foreground: 22 28% 18%;
+  
+  --destructive: 0 60% 50%;
+  --destructive-foreground: 36 55% 95%;
+  
+  --border: 32 30% 84%;
+  --ring: 16 58% 38%;
+  
+  --card: 38 60% 98%;            /* near-white almond card */
+  --card-foreground: 22 28% 18%;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased font-sans selection:bg-primary/20 selection:text-primary;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-medium tracking-wide;
+  }
+}
+
+/* Custom Scrollbar for elegance */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
