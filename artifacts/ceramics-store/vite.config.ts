@@ -6,12 +6,17 @@ import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
 const isBuild = process.env.NODE_ENV === "production" || process.argv.includes("build");
 
+// On Replit, PORT and BASE_PATH are injected automatically.
+// For local development, fall back to safe defaults so the strict checks
+// are only enforced inside an actual Replit environment.
+const isReplit = !!process.env.REPL_ID;
+
 const rawPort = process.env.PORT;
 const port = rawPort ? Number(rawPort) : 5173;
 
 const basePath = process.env.BASE_PATH ?? "/";
 
-if (!isBuild) {
+if (!isBuild && isReplit) {
   if (!rawPort) {
     throw new Error("PORT environment variable is required but was not provided.");
   }

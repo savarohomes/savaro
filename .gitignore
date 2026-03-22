@@ -47,3 +47,11 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Local dev environment
+.env
+.env.local
+.env.*.local
+
+# Uploaded images (user content, not source code)
+artifacts/api-server/uploads/
